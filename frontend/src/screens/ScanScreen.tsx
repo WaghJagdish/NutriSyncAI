@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { scanBarcode, ScanResult } from '../api/client';
+import { AccessibleButton } from '../components/base/AccessibleButton';
 
 export default function ScanScreen() {
   const [loading, setLoading] = useState(false);
@@ -14,95 +15,116 @@ export default function ScanScreen() {
       const response = await scanBarcode('0000000000000');
       setResult(response.data);
     } catch (err) {
-      console.error(err);
+      console.error('Scan Error:', err);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.header}>AR Menu Scanner 📷</Text>
+    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+      <Text style={styles.header} accessibilityRole="header">AR Menu Scanner 📷</Text>
       
-      <View style={styles.previewBox}>
+      <View 
+        style={styles.previewBox} 
+        accessibilityLabel="Camera view area" 
+        accessibilityRole="image"
+      >
         <Text style={styles.previewText}>Camera Preview Placeholder</Text>
       </View>
 
-      <TouchableOpacity style={styles.scanBtn} onPress={simulateScan} disabled={loading}>
-        {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.scanBtnText}>Simulate Barcode Scan</Text>}
-      </TouchableOpacity>
+      <AccessibleButton 
+        onPress={simulateScan} 
+        label="Simulate Barcode Scan" 
+        loading={loading}
+        hint="Triggers a mock barcode scan for development testing"
+      />
 
       {result && (
-        <View style={styles.resultBox}>
-          <Text style={styles.resultTitle}>Identified Food:</Text>
-          {result.candidates.map(item => (
-            <View key={item.id} style={styles.itemRow}>
+        <View style={styles.resultBox} accessibilityLabel="Scan Results">
+          <Text style={styles.resultTitle} accessibilityRole="text">
+            Identified Food ({result.candidates.length}):
+          </Text>
+          {result.candidates.map((item, index) => (
+            <View 
+              key={item.id || index} 
+              style={styles.itemRow}
+              accessibilityLabel={`${item.name}, ${item.calories || 'unknown'} calories`}
+            >
               <Text style={styles.itemName}>{item.name}</Text>
               <Text style={styles.itemCals}>{item.calories || '?'} kcal</Text>
             </View>
           ))}
         </View>
       )}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D0D1A',
+    backgroundColor: '#0A0A12',
+  },
+  contentContainer: {
     padding: 20,
     paddingTop: 60,
+    paddingBottom: 40,
   },
   header: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 20,
+    color: '#F8FAFC',
+    marginBottom: 24,
+    letterSpacing: 0.5,
   },
   previewBox: {
-    flex: 1,
+    height: 300,
     backgroundColor: '#000',
-    borderRadius: 16,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: '#2A2A4A',
+    marginBottom: 24,
+    borderWidth: 1.5,
+    borderColor: '#334155',
   },
   previewText: {
-    color: '#666',
-  },
-  scanBtn: {
-    backgroundColor: '#10B981',
-    padding: 16,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  scanBtnText: {
-    color: '#fff',
+    color: '#64748B',
     fontSize: 16,
-    fontWeight: 'bold',
   },
   resultBox: {
-    backgroundColor: '#1E1E3A',
-    padding: 16,
-    borderRadius: 12,
+    marginTop: 30,
+    backgroundColor: '#1E293B',
+    padding: 20,
+    borderRadius: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
   resultTitle: {
-    color: '#A78BFA',
+    color: '#818CF8',
     fontSize: 14,
-    marginBottom: 10,
-    fontWeight: '600',
+    marginBottom: 16,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 1.2,
   },
   itemRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 8,
+    paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#2A2A4A',
+    borderBottomColor: '#334155',
   },
-  itemName: { color: '#fff', fontSize: 16 },
-  itemCals: { color: '#9CA3AF' },
+  itemName: { 
+    color: '#F1F5F9', 
+    fontSize: 17,
+    fontWeight: '500',
+  },
+  itemCals: { 
+    color: '#94A3B8',
+    fontSize: 15,
+  },
 });

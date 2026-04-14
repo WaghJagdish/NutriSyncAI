@@ -65,21 +65,35 @@ async def get_metabolic_state(user_id: UUID):
         return MetabolicStateOut(**json.loads(cached))
 
     pool = get_pool()
-    async with pool.acquire() as conn:
-        row = await conn.fetchrow(
-            """
-            SELECT * FROM metabolic_state_logs
-            WHERE user_id = $1
-            ORDER BY synced_at DESC
-            LIMIT 1
-            """,
-            user_id,
+    if pool:
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                """
+                SELECT * FROM metabolic_state_logs
+                WHERE user_id = $1
+                ORDER BY synced_at DESC
+                LIMIT 1
+                """,
+                user_id,
+            )
+        if not row:
+            raise HTTPException(status_code=404, detail="No metabolic state found for user")
+        state = MetabolicStateOut(**dict(row))
+    else:
+        # DEMO MODE
+        logger.info("Demo Mode: Returning mock metabolic state")
+        from datetime import datetime
+        state = MetabolicStateOut(
+            id="33333333-3333-3333-3333-333333333333",
+            user_id=user_id,
+            hrv=62.5,
+            sleep_score=84.0,
+            steps=12450,
+            glucose=95.0,
+            baseline_tag="optimal",
+            synced_at=datetime.now()
         )
 
-    if not row:
-        raise HTTPException(status_code=404, detail="No metabolic state found for user")
-
-    state = MetabolicStateOut(**dict(row))
     await cache_set(cache_key, state.model_dump_json(), TTL_METABOLIC)
     return state
 

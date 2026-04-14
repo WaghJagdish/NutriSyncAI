@@ -106,11 +106,36 @@ async def search_food(
         data = json.loads(cached)
         return FoodSearchResult(**data)
 
-    # Primary: local DB
-    db_items = await asyncio.wait_for(_db_search(q, limit), timeout=1.5)
+    pool = get_pool()
+    if pool:
+        # Primary: local DB
+        db_items = await asyncio.wait_for(_db_search(q, limit), timeout=1.5)
+    else:
+        # DEMO MODE: Return hardcoded favorites
+        logger.info("Demo Mode: Returning mock food items")
+        db_items = [
+            FoodItemOut(
+                id="11111111-1111-1111-1111-111111111111",
+                name="Demo Avocado Toast",
+                regional_names=["Avocado"],
+                source="Demo",
+                calories=350, protein_g=12, carbs_g=45, fats_g=18,
+                fiber_g=8, sugar_g=2, sodium_mg=200, iron_mg=2, calcium_mg=30,
+                barcode=None
+            ),
+            FoodItemOut(
+                id="22222222-2222-2222-2222-222222222222",
+                name="Demo Paneer Tikka",
+                regional_names=["Paneer"],
+                source="Demo",
+                calories=280, protein_g=22, carbs_g=10, fats_g=18,
+                fiber_g=2, sugar_g=3, sodium_mg=500, iron_mg=1, calcium_mg=150,
+                barcode=None
+            )
+        ]
 
-    # Fallback: Open Food Facts if no local results
-    if not db_items:
+    # Fallback: Open Food Facts if no real DB results and not in demo
+    if not db_items and pool:
         db_items = await asyncio.wait_for(_off_fallback(q), timeout=2.0)
 
     result = FoodSearchResult(items=db_items, total=len(db_items), query=q)
