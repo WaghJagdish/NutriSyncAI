@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriSync AI | Your Energy Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fafaf5",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#643f00",
+                        "primary-container": "#004d4d",
+                        "on-secondary-fixed": "#2a1800",
+                        "secondary": "#845400",
+                        "outline-variant": "#bfc8c8",
+                        "on-primary-fixed": "#002020",
+                        "secondary-container": "#feb246",
+                        "tertiary-fixed-dim": "#90cdfd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#001e30",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#00496d",
+                        "surface-dim": "#dadad5",
+                        "tertiary-fixed": "#cae6ff",
+                        "primary-fixed-dim": "#94d1d1",
+                        "surface-container-highest": "#e3e3de",
+                        "on-surface-variant": "#3f4848",
+                        "outline": "#6f7978",
+                        "surface-variant": "#e3e3de",
+                        "inverse-on-surface": "#f1f1ec",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#00324c",
+                        "on-secondary-container": "#6f4600",
+                        "on-tertiary-container": "#7bb8e7",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e3",
+                        "primary-fixed": "#b0eeed",
+                        "on-tertiary-fixed-variant": "#004b70",
+                        "on-primary-fixed-variant": "#044f4f",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1a1c19",
+                        "secondary-fixed": "#ffddb6",
+                        "secondary-fixed-dim": "#ffb95a",
+                        "background": "#fafaf5",
+                        "inverse-primary": "#94d1d1",
+                        "on-primary-container": "#80bdbc",
+                        "surface-container": "#eeeee9",
+                        "on-surface": "#1a1c19",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f312e",
+                        "surface-tint": "#296767",
+                        "surface-container-low": "#f4f4ef",
+                        "surface": "#fafaf5",
+                        "primary": "#003434"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .vibe-gradient {
+            background: linear-gradient(135deg, #003434 0%, #004d4d 100%);
+        }
+        .fuel-gradient {
+            background: linear-gradient(135deg, #feb246 0%, #845400 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fafaf5]/80 dark:bg-[#003434]/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-surface-bright text-2xl">bubble_chart</span>
+<h1 class="font-headline font-bold text-lg text-[#003434] dark:text-[#fafaf5] tracking-tight">NutriSync AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[#003434] dark:text-[#fafaf5]">bolt</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Hero Section: The Learner's Summary -->
+<section class="space-y-2">
+<p class="font-label text-on-surface-variant uppercase tracking-widest text-[10px] font-bold">Daily Insight</p>
+<h2 class="font-headline text-5xl font-extrabold text-primary leading-tight tracking-tighter">Your Energy Journey</h2>
+<p class="text-body-lg text-on-surface-variant max-w-md">The sanctuary of your physical and mental harmony this week.</p>
+</section>
+<!-- Bento Grid: The Vibe Pulse -->
+<div class="grid grid-cols-6 gap-4">
+<!-- Main Energy Trend (4 cols) -->
+<div class="col-span-6 md:col-span-4 bg-surface-container-low rounded-3xl p-8 relative overflow-hidden h-64 flex flex-col justify-between">
+<div class="z-10">
+<h3 class="font-headline text-2xl font-bold text-primary">Nourished Flow</h3>
+<p class="text-on-surface-variant text-sm">Consistent vitality levels</p>
+</div>
+<!-- Simple Trend Visual (Abstract) -->
+<div class="absolute bottom-0 left-0 w-full h-32 flex items-end px-4 gap-1">
+<div class="w-full bg-secondary-fixed opacity-40 rounded-t-full h-[40%]"></div>
+<div class="w-full bg-secondary-fixed opacity-60 rounded-t-full h-[60%]"></div>
+<div class="w-full bg-secondary rounded-t-full h-[85%]"></div>
+<div class="w-full bg-secondary-fixed opacity-70 rounded-t-full h-[55%]"></div>
+<div class="w-full bg-secondary rounded-t-full h-[95%]"></div>
+<div class="w-full bg-secondary-fixed opacity-50 rounded-t-full h-[45%]"></div>
+<div class="w-full bg-secondary-fixed opacity-80 rounded-t-full h-[70%]"></div>
+</div>
+</div>
+<!-- Focus Meter (2 cols) -->
+<div class="col-span-6 md:col-span-2 bg-primary rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-4">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-primary-container" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="60" stroke-width="8"></circle>
+</svg>
+<span class="absolute material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h4 class="font-headline text-surface-bright font-semibold">Focus Peak</h4>
+</div>
+<!-- Wins of the Week -->
+<div class="col-span-6 bg-secondary-fixed rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label font-bold uppercase tracking-wider text-xs">Weekly Win</span>
+</div>
+<h3 class="font-headline text-3xl font-bold text-on-secondary-fixed">You chose 5 high-focus meals this week!</h3>
+<p class="text-on-secondary-fixed-variant">Your body is feeling the difference in cognitive clarity.</p>
+</div>
+<div class="w-32 h-32 rounded-2xl overflow-hidden shadow-sm">
+<img alt="Fresh nourishing salad" class="w-full h-full object-cover" data-alt="overhead view of a vibrant Mediterranean salad with chickpeas, avocado, and greens in a ceramic bowl on a light linen surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs8ePQlQVN4AzmNAnjCxgBuiJfGHivWw7EtoljUJhPod1L4mAWk8BOHoUjqtMlG04zZolqhS96QH5xdEq9oqtO9pbvdOznweLvOBlviMyDdrFVh-8UKtO0mr2_bkO6Amea1U1gl9GIt34gexQTN9e6T0UCnHzWjlh7jSR1hTEvBbEeMV569UIBGZgH1r3zImu0cAwceltyz-EShvV3ne-W3HqZkcyuj1wd7jdYGkQVGpcoLfO1g4sIdesjMKenXLDorvwUjewxvKVe"/>
+</div>
+</div>
+</div>
+<!-- Reflection Section -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<h3 class="font-headline text-2xl font-bold text-primary">Your Vibe Journal</h3>
+<button class="text-primary font-semibold text-sm flex items-center gap-1 hover:opacity-70 transition-opacity">
+                    See All <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Reflection Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 flex items-start gap-5">
+<div class="bg-tertiary-fixed p-3 rounded-xl">
+<span class="material-symbols-outlined text-on-tertiary-fixed">wb_sunny</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-bold text-primary">Replenished</span>
+<span class="text-on-surface-variant text-xs">Yesterday, 8:42 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm">That lentil stew provided a steady burn of energy for your evening walk.</p>
+</div>
+</div>
+<!-- Reflection Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 flex items-start gap-5">
+<div class="bg-secondary-fixed p-3 rounded-xl">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="font-bold text-primary">Steady Vitality</span>
+<span class="text-on-surface-variant text-xs">Tuesday, 1:15 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm">Blueberry and almond bowl correlated with a 40% increase in afternoon focus.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Floating Card -->
+<div class="vibe-gradient rounded-3xl p-8 text-surface-bright flex flex-col items-center text-center space-y-4 shadow-xl">
+<h3 class="font-headline text-xl font-bold">Feeling Evolving?</h3>
+<p class="text-primary-fixed-dim text-sm max-w-xs">Scan your next meal to see how it aligns with your natural energy rhythm.</p>
+<button class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-full font-bold text-lg flex items-center gap-2 hover:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+                Start Scan
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-[#fafaf5]/80 dark:bg-[#003434]/80 backdrop-blur-md z-50 rounded-t-[2rem] shadow-[0px_-12px_32px_rgba(26,28,25,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#feb246] dark:bg-[#845400] text-[#003434] dark:text-[#fafaf5] rounded-2xl p-3 shadow-sm scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

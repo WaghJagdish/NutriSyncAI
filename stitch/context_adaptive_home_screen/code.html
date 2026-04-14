@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fafaf5",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#643f00",
+                    "primary-container": "#004d4d",
+                    "on-secondary-fixed": "#2a1800",
+                    "secondary": "#845400",
+                    "outline-variant": "#bfc8c8",
+                    "on-primary-fixed": "#002020",
+                    "secondary-container": "#feb246",
+                    "tertiary-fixed-dim": "#90cdfd",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#001e30",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#00496d",
+                    "surface-dim": "#dadad5",
+                    "tertiary-fixed": "#cae6ff",
+                    "primary-fixed-dim": "#94d1d1",
+                    "surface-container-highest": "#e3e3de",
+                    "on-surface-variant": "#3f4848",
+                    "outline": "#6f7978",
+                    "surface-variant": "#e3e3de",
+                    "inverse-on-surface": "#f1f1ec",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#00324c",
+                    "on-secondary-container": "#6f4600",
+                    "on-tertiary-container": "#7bb8e7",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e8e8e3",
+                    "primary-fixed": "#b0eeed",
+                    "on-tertiary-fixed-variant": "#004b70",
+                    "on-primary-fixed-variant": "#044f4f",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1a1c19",
+                    "secondary-fixed": "#ffddb6",
+                    "secondary-fixed-dim": "#ffb95a",
+                    "background": "#fafaf5",
+                    "inverse-primary": "#94d1d1",
+                    "on-primary-container": "#80bdbc",
+                    "surface-container": "#eeeee9",
+                    "on-surface": "#1a1c19",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f312e",
+                    "surface-tint": "#296767",
+                    "surface-container-low": "#f4f4ef",
+                    "surface": "#fafaf5",
+                    "primary": "#003434"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fuel-gauge-gradient {
+            background: conic-gradient(from 180deg at 50% 50%, #845400 0deg, #feb246 120deg, #fafaf5 240deg);
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#fafaf5]/80 dark:bg-[#003434]/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#003434] dark:text-[#fafaf5]" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<span class="text-xl font-bold text-[#003434] dark:text-[#fafaf5] tracking-tight font-headline">NutriSync AI</span>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#003434] dark:text-[#fafaf5]">bolt</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 space-y-10 max-w-2xl mx-auto">
+<!-- Hero Section: Empathetic Coaching -->
+<section class="space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-fixed rounded-full">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary font-label">Mid-Day Context</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-extrabold text-primary leading-[1.1] tracking-tight">
+                Your body needs steady energy for your 2 PM meeting.
+            </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">
+                Fueling now with complex carbohydrates will prevent the post-lunch slump and keep your focus sharp.
+            </p>
+</section>
+<!-- Qualitative Metabolic Status (Bento Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Main Fuel Gauge -->
+<div class="bg-surface-container-low rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'wght' 100;">waves</span>
+</div>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="transition-all duration-1000 ease-out" cx="96" cy="96" fill="transparent" r="88" stroke="url(#gradient)" stroke-dasharray="552.92" stroke-dashoffset="138" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#845400"></stop>
+<stop offset="100%" stop-color="#feb246"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-extrabold text-primary tracking-tighter">Steady</span>
+<span class="text-sm font-medium text-secondary uppercase tracking-widest">Focus</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="text-primary font-bold text-xl">Current Status</h3>
+<p class="text-on-surface-variant text-sm font-medium">Metabolic state is balanced.</p>
+</div>
+</div>
+<!-- Supporting Metric: Energy Trends -->
+<div class="space-y-4">
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex items-center gap-4 transition-transform hover:scale-[1.02] duration-300">
+<div class="w-12 h-12 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider font-label">Daily Trend</p>
+<h4 class="text-primary font-bold text-lg">Consistent Vitality</h4>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex items-center gap-4 transition-transform hover:scale-[1.02] duration-300">
+<div class="w-12 h-12 bg-secondary-fixed rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider font-label">Next Optimal Window</p>
+<h4 class="text-primary font-bold text-lg">Within 45 mins</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Primary CTA: Scan Menu/Food -->
+<section>
+<button class="w-full h-24 bg-gradient-to-br from-primary to-primary-container rounded-3xl flex items-center justify-between px-8 text-on-primary group hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 active:scale-95">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">qr_code_scanner</span>
+</div>
+<div class="text-left">
+<span class="block text-xl font-bold">Scan Menu/Food</span>
+<span class="block text-xs text-white/70 uppercase tracking-widest font-label font-medium">Instant bio-compatibility analysis</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-3xl opacity-50 group-hover:opacity-100 group-hover:translate-x-2 transition-all">arrow_forward</span>
+</button>
+</section>
+<!-- Nearby Healthy Picks Carousel -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<h2 class="text-2xl font-bold text-primary tracking-tight">Nearby Healthy Picks</h2>
+<p class="text-on-surface-variant text-sm font-medium">Curated for your current glucose profile</p>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline">
+                    View Map <span class="material-symbols-outlined text-sm">map</span>
+</button>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-6 scrollbar-hide snap-x -mx-6 px-6">
+<!-- Card 1 -->
+<div class="flex-none w-72 snap-start">
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Vibrant mediterranean bowl with kale, chickpeas, quinoa, and avocado slices on a textured stone table with natural soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7kdIk3TWLwM-oKR7YerEsaUrAvBVCbnZppubRRMWZMvsBcNXJJ2boK3ih4OZmRILdYu3rCv0L6PaccUYFLRGA8QUPudiGO-ZtO6htTcpv2rsd8uQL9lewKawaf8LsGeg8t4RRWhhrghHVZF6N43i6tXXKPiTHDjDJ13-jh5eaUhQAU8NAUTeAHWHuteGPXeNAKe5sM9bH_UwLZkiBG6iyY7HuHY__4Rwn0OvTh9fv0WX8Z2pzFRzyvFUF_Pi9Or65-MSUJjQOQ8uK"/>
+<div class="absolute top-3 left-3 bg-[#fafaf5]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">
+                                4.2 km
+                            </div>
+</div>
+<div class="p-5 space-y-3">
+<div>
+<h4 class="font-bold text-primary text-lg leading-tight">Harvest Green Bowl</h4>
+<p class="text-on-surface-variant text-xs">The Green Deli</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-fixed text-secondary px-2 py-0.5 rounded text-[10px] font-bold uppercase">High Protein</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase">Steady Energy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex-none w-72 snap-start">
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Grilled salmon salad with fresh spring greens and citrus vinaigrette in a professional food photography style with soft bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWjtzSV3fhIrgGv9BzhbKzY8Q9dBK_jw8SkBixajG1um6XMlalC8S253nO3E-xGMX84o2Aof6O3dAAKotoKLPmJZhACyRsoYHH3Vy1FLA9aHmoik7jP8l_kEOXycMANVEV01U21nXuq_E9N5AhTfD5lkfPSFNxbs6Qej7JInKU899Rxv-Bq5m2brfJxyuGdUQ1-R98wV9uTxJYsiLnDfhKSnQeKdF8z8KAUX-QD1B7TFk062jCjp8KqWvLU4mCUSTHWJL7YDKdCkMy"/>
+<div class="absolute top-3 left-3 bg-[#fafaf5]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">
+                                1.8 km
+                            </div>
+</div>
+<div class="p-5 space-y-3">
+<div>
+<h4 class="font-bold text-primary text-lg leading-tight">Omega Refresh Salad</h4>
+<p class="text-on-surface-variant text-xs">Wild &amp; Sprout</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-fixed text-secondary px-2 py-0.5 rounded text-[10px] font-bold uppercase">Keto Friendly</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase">Brain Fuel</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex-none w-72 snap-start">
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Roasted seasonal vegetable platter with tahini drizzle and sesame seeds on a white ceramic plate in bright airy studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzcSoTvuVsY0RjauQIKzawyLwfOLKHInblkpGuFw9HCbCrjA89LDQKKRrCwnYKa6YESU0B6TueHDT8lTzyJrT5o7mNP5TpsFgx1rhzALTyrV3fMnKIvP3pTstvy4k19D_kzWlrRRwywFgROn3gp5mXvpIdRMdYjYTj85YPTjK7RPN9yzCEW_VSy0jInV2_K8zzMgaZ5FrUonool7KlQqhY2ORvOoLPYGRH9G662tZRtwFpWkVGvCqbl65U1i38M5CoGc6yNco2k3CO"/>
+<div class="absolute top-3 left-3 bg-[#fafaf5]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-primary uppercase tracking-widest">
+                                2.5 km
+                            </div>
+</div>
+<div class="p-5 space-y-3">
+<div>
+<h4 class="font-bold text-primary text-lg leading-tight">Zen Veggie Plate</h4>
+<p class="text-on-surface-variant text-xs">Rooted Kitchen</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-fixed text-secondary px-2 py-0.5 rounded text-[10px] font-bold uppercase">Low Glycemic</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase">Fiber Rich</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-[#fafaf5]/80 dark:bg-[#003434]/80 backdrop-blur-md z-50 rounded-t-[2rem] shadow-[0px_-12px_32px_rgba(26,28,25,0.06)]">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#feb246] dark:bg-[#845400] text-[#003434] dark:text-[#fafaf5] rounded-2xl p-3 active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Scan -->
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Scan</span>
+</a>
+<!-- Stats -->
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Stats</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button Contextual (Hidden on some pages, shown here for quick log) -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center shadow-lg hover:rotate-12 transition-transform active:scale-95 z-40">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

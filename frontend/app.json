@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "NutriSync AI",
+    "slug": "nutrisync-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0D0D1A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.nutrisync.ai",
+      "infoPlist": {
+        "NSCameraUsageDescription": "NutriSync uses your camera to scan menus and barcodes.",
+        "NSHealthShareUsageDescription": "NutriSync reads your health data to personalise nutrition advice.",
+        "NSHealthUpdateUsageDescription": "NutriSync logs your meal data to Apple Health."
+      }
+    },
+    "android": {
+      "package": "com.nutrisync.ai",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0D0D1A"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-barcode-scanner",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#7C3AED"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    }
+  }
+}

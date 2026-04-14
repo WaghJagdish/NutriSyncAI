@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriSync AI - The Shopper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #fafaf5;
+        }
+        h1, h2, h3, .display-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .scanner-viewport {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanner-laser {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #feb246;
+            box-shadow: 0 0 15px #845400;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fafaf5",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#643f00",
+                        "primary-container": "#004d4d",
+                        "on-secondary-fixed": "#2a1800",
+                        "secondary": "#845400",
+                        "outline-variant": "#bfc8c8",
+                        "on-primary-fixed": "#002020",
+                        "secondary-container": "#feb246",
+                        "tertiary-fixed-dim": "#90cdfd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#001e30",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#00496d",
+                        "surface-dim": "#dadad5",
+                        "tertiary-fixed": "#cae6ff",
+                        "primary-fixed-dim": "#94d1d1",
+                        "surface-container-highest": "#e3e3de",
+                        "on-surface-variant": "#3f4848",
+                        "outline": "#6f7978",
+                        "surface-variant": "#e3e3de",
+                        "inverse-on-surface": "#f1f1ec",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#00324c",
+                        "on-secondary-container": "#6f4600",
+                        "on-tertiary-container": "#7bb8e7",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e3",
+                        "primary-fixed": "#b0eeed",
+                        "on-tertiary-fixed-variant": "#004b70",
+                        "on-primary-fixed-variant": "#044f4f",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1a1c19",
+                        "secondary-fixed": "#ffddb6",
+                        "secondary-fixed-dim": "#ffb95a",
+                        "background": "#fafaf5",
+                        "inverse-primary": "#94d1d1",
+                        "on-primary-container": "#80bdbc",
+                        "surface-container": "#eeeee9",
+                        "on-surface": "#1a1c19",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f312e",
+                        "surface-tint": "#296767",
+                        "surface-container-low": "#f4f4ef",
+                        "surface": "#fafaf5",
+                        "primary": "#003434"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fafaf5]/80 dark:bg-[#003434]/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#003434] dark:text-[#fafaf5] text-2xl" data-icon="bubble_chart">bubble_chart</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-lg text-[#003434] dark:text-[#fafaf5] tracking-tight">NutriSync AI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#003434] dark:text-[#fafaf5]" data-icon="bolt">bolt</span>
+</button>
+</div>
+</div>
+</header>
+<main class="min-h-screen pt-20 pb-32">
+<div class="max-w-md mx-auto px-6">
+<!-- Scanner Interface Section -->
+<section class="relative mb-8">
+<div class="rounded-[2.5rem] overflow-hidden bg-primary shadow-2xl scanner-viewport aspect-[3/4] group">
+<img alt="Scanning view" class="w-full h-full object-cover opacity-80" data-alt="first-person perspective holding a smartphone over a grocery store aisle shelf, focus on a product barcode with a digital scanning UI overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8CWgzwS6AT4xVLeTVwxlpaM67P3cpQBjtTmg6_caW1_Uqeb-H1oF1H-ebA6seXTG1XKe8BCNFR8j_FsEO5M9pQmMmIsjxOc-nanrtlvtFfr223E0aNMQDQrh8NkJWEFpzyFzWhiy-FfSW0MDbmQoG3t5NhHDtB2titiMPrjaPJQmVHEA923OnB_y_Cf4ec1iETVb33dNRa0JHwwQMrsJpBsO5AwpkJzLZWSZbFkihrHB4TFItgGM2GmGtWvXxkUNzS58SKQoRzsh8"/>
+<!-- Scanner Overlays -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<div class="w-64 h-64 border-2 border-secondary-container/40 rounded-3xl relative">
+<div class="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-secondary rounded-tl-lg"></div>
+<div class="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-secondary rounded-tr-lg"></div>
+<div class="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-secondary rounded-bl-lg"></div>
+<div class="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-secondary rounded-br-lg"></div>
+</div>
+<div class="mt-8 px-4 py-2 bg-primary/80 backdrop-blur-md rounded-full">
+<p class="text-on-primary text-sm font-medium">Align barcode within the frame</p>
+</div>
+</div>
+<!-- Scanned Status Message (Floating) -->
+<div class="absolute top-6 left-6 right-6">
+<div class="glass-panel p-4 rounded-2xl flex items-center gap-4 border border-white/20">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high overflow-hidden flex-shrink-0">
+<img alt="Scanned Product" class="w-full h-full object-cover" data-alt="close-up of a colorful breakfast cereal box featuring heavily processed sugary rings in a bright bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAttZIc8qP9p4UYYQzKuKSQ-vpWVO18yIg9fJoDfUmXZbGQl2tfx5PrMtQS0-a3n-i4TO68l4mJBMl_Jur2EDvzpZeyzmjN4zO65rFVF_eAOijAyf3KpMlIc-3Kj8LX60igDe0T-BQNptED6Usi_axUXAT5ABSsyQ1u1UfsiwQTAFaOSLmZqw1smolvjhciJ3Y-8i7jadX5Dbha7cf395ciPgm-fduLANBWDHWP2V9TLf9K_1PfAv49NrPmkCZNpdF5ejS7iCBsWM8"/>
+</div>
+<div>
+<h3 class="text-sm font-bold text-primary">Sugar-Coated Loops</h3>
+<p class="text-xs text-on-surface-variant">Highly Processed • Scanned Just Now</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Healthy Swap Alert -->
+<section class="mb-10">
+<div class="bg-secondary-container/20 rounded-[2rem] p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-secondary text-4xl opacity-20" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</div>
+<div class="flex items-start gap-4 mb-6">
+<div class="p-3 bg-secondary rounded-2xl">
+<span class="material-symbols-outlined text-on-secondary" data-icon="tips_and_updates">tips_and_updates</span>
+</div>
+<div>
+<h2 class="headline-md font-bold text-secondary">A Mindful Swap</h2>
+<p class="body-lg text-on-secondary-container mt-1 italic">This item is a bit high in refined sugars. How about a nudge towards sustained energy?</p>
+</div>
+</div>
+<!-- The Comparison Bento -->
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4 items-center">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container-low">
+<img alt="Better Alternative" class="w-full h-full object-cover" data-alt="a bag of premium organic steel-cut oats with visible texture and minimalist clean packaging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpkSx9XitZlATJ8kpafFdA0XvR0QhAGlwy3XyF7zkd_CocOzsvLzZgtDROffUtqqE7Odjl4TFs7EPuFur8ftE871FZv-ajeYZks1HmwQsoyofpjDFz4w_Aoba-XgobdfoA1Zr5JCKtsUACOzGkP4lPDsRdkUlezjJDXwtVl0eM1Renp11XJnuNbKpL_RaNvBV0Ak0j5WtUgLZHZtd61Ae8j4YHrLSw6YqGudGN11ceg4O82lB8nj2UGgO-ZNRfYP9X2hBpRjZ-SqnH"/>
+</div>
+<div>
+<p class="text-xs font-bold text-secondary uppercase tracking-widest">Better Alternative</p>
+<h4 class="font-bold text-primary">Organic Steel-Cut Oats</h4>
+</div>
+</div>
+<div class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded-full uppercase">Nearby: Aisle 4</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant">Energy Focus</span>
+<span class="font-bold text-secondary">High &amp; Steady</span>
+</div>
+<div class="h-2 w-full bg-secondary-fixed rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-4/5 rounded-full"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="low_density">low_density</span>
+<span class="text-xs font-medium text-on-surface-variant">Less sugar</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="psychiatry">psychiatry</span>
+<span class="text-xs font-medium text-on-surface-variant">Longer focus</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Qualitative Insights Section -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="headline-md font-bold text-primary">Why it matters</h2>
+<span class="text-xs font-bold text-on-surface-variant/60 uppercase tracking-widest">Evolving Habits</span>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] p-6 border border-outline-variant/10">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="heart_check" style="font-variation-settings: 'FILL' 1;">heart_check</span>
+</div>
+<div class="space-y-2">
+<p class="body-lg text-primary font-medium leading-relaxed">
+                                Fiber acts as a gentle anchor for your metabolism. By choosing oats, you’re giving your body 
+                                <span class="text-secondary font-bold">4x more fiber</span> 
+                                than the scanned alternative.
+                            </p>
+<p class="text-sm text-on-surface-variant">This means no mid-afternoon crash.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#fafaf5]/80 dark:bg-[#003434]/80 backdrop-blur-md rounded-t-[2rem] shadow-[0px_-12px_32px_rgba(26,28,25,0.06)]">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Scan - ACTIVE -->
+<a class="flex flex-col items-center justify-center bg-[#feb246] dark:bg-[#845400] text-[#003434] dark:text-[#fafaf5] rounded-2xl p-3 Active: scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Scan</span>
+</a>
+<!-- Stats -->
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Stats</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-[#3f4848] dark:text-[#fafaf5]/70 p-3 hover:bg-[#f4f4ef] dark:hover:bg-[#004d4d] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>
